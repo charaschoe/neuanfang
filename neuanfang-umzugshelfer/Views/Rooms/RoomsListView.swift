@@ -66,17 +66,24 @@ struct RoomsListView: View {
                                 showingAddRoom = true
                             }
                         }
-                        
-                        // Add Room Button (Always visible)
-                        AddRoomButton {
-                            showingAddRoom = true
-                        }
-                        .padding(.bottom, 100) // Extra padding for tab bar
                     }
                     .padding()
+                    .padding(.bottom, 80) // Padding for FAB
                 }
                 .refreshable {
                     await viewModel.refreshData()
+                }
+
+                // Floating Action Button
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        FloatingActionButton(action: { showingAddRoom = true }) {
+                            Image(systemName: "plus")
+                        }
+                        .padding()
+                    }
                 }
             }
             .navigationTitle("Räume")
@@ -86,11 +93,6 @@ struct RoomsListView: View {
                     Button(action: { showingFilterSheet = true }) {
                         Image(systemName: "line.3.horizontal.decrease.circle")
                             .foregroundColor(.primary)
-                    }
-                    
-                    Button(action: { showingAddRoom = true }) {
-                        Image(systemName: "plus.circle.fill")
-                            .foregroundColor(.accentColor)
                     }
                 }
             }
@@ -397,24 +399,7 @@ struct EmptyRoomsView: View {
     }
 }
 
-// MARK: - Add Room Button
 
-struct AddRoomButton: View {
-    let action: () -> Void
-    
-    var body: some View {
-        Button(action: action) {
-            Label("Neuen Raum hinzufügen", systemImage: "plus.circle.fill")
-                .font(.headline)
-                .foregroundColor(.accentColor)
-                .padding()
-                .frame(maxWidth: .infinity)
-        }
-        .liquidGlass(.floating)
-        .glassDepth(.elevated)
-        .interactiveGlass()
-    }
-}
 
 // MARK: - Circular Progress View
 
